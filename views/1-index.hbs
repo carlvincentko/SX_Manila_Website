@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> SX Manila | Homepage </title>
+        <link rel="stylesheet" type="text/css" href="css/1-index.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+        <link id="favicon" rel="icon" href="images/1-index/favicon.png" type="image/png">
+    </head>
+
+    <body>
+        <!--------------------HEADER-------------------->
+        <div id="header">   
+            <div id="current-events">
+                <div id="text-container">
+                    <p id="live-events">Show here current live events</p>
+                    <p id="more-info">For more information <span class="highlight" style="cursor: pointer;" onclick="window.location.href='2-events.hbs';">Click Here</span></p>
+                </div>
+            </div>
+
+            <div id="nav">
+                <a href="/">
+                    <img id="nav-logo" src="../images/1-index/nav-logo.png" alt="logo">
+                </a>
+
+                <form id="universal-search" action="/search" method="get">
+                    <input type="search" placeholder="Search here ..." id="unisearch" name="unisearch">
+                    <i class="fa fa-search"></i>
+                </form>
+                
+                <img id="nav-hamburger" src="../images/1-index/nav-hamburger.png" alt="menu hamburger">
+        
+                <div id="nav-panel">
+                    <div id="nav-buttons">
+                        <a href="/">Home</a>
+                        <a href="3-about.hbs">About Us</a>
+                        <a href="2-events.hbs">Events</a>
+                        <a href="#">Bookings</a>
+                        <a href="#">Merchandise</a>
+                        <a href="#" id="sign-in-link">Sign In</a>
+                        <a href="/" action="/logout" method="post">Log Out</a>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="red-bar bottom-bar"></div>
+        </div>
+
+        <!--------------------SIGN IN-------------------->
+        <div id="sign-in-popup" class="popup">
+            <div class="popup-content">
+                <span class="close-btn">&times;</span>
+
+                <img id="sign-in-logo" src="../images/1-index/nav-logo.png" alt="logo">
+
+                <p class="popup-text">Welcome back</p>
+
+                <form id="sign-in-form" action="/signin" method="post">
+                    <input type="text" id="sign-in-email" name="email" placeholder="Email">
+                    
+                    <input type="password" id="sign-in-password" name="password" placeholder="Password">
+                    
+                    <label for="remember-me">
+                        <input type="checkbox" id="remember-me" name="remember-me"> Remember me
+                    </label>
+                    
+                    <button type="submit" id="sign-in-btn">Sign In</button>
+                </form>
+
+                <div id="to-register-container">
+                    <p>No account yet? <button id="to-register-btn">Register</button>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!--------------------REGISTER-------------------->
+        <div id="register-popup" class="popup">
+            <div class="popup-content">
+                <span class="close-btn">&times;</span>
+
+                <p class="popup-text">Register</p>
+
+                <form id="register-form" action="/register" method="post">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name">
+
+                    <label for="register-email">Email</label>
+                    <input type="text" id="register-email" name="email">
+
+                    <label for="contact-number">Contact Number</label>
+                    <input type="text" id="contact-number" name="contactNumber">
+
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password">
+
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password">
+
+                    <button type="submit" id="register-btn">Register</button>
+                </form>
+
+                <div id="to-sign-in-container">
+                    <p>Have an account already? <button id="to-sign-in-btn">Sign In</button>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="buffer"></div>
+
+        <!--------------------PAST EVENTS-------------------->
+        <div id="past-events">
+            <div id="slides-container">
+                {{#each slideshowData}}
+                <div class="slides">
+                    <img src={{this.slideshowImg}}>
+                </div>
+                {{/each}}
+
+                <div class="red-bar bottom-bar"></div>
+            </div>
+        
+            <div id="dots">
+                {{#each slideshowData}}
+                <span class="dot"></span>
+                {{/each}}
+            </div>
+
+        </div>
+
+        <!--------------------UPCOMING EVENTS-------------------->
+        <div id="upcoming-events">
+
+            <div id="upcoming-events-header">
+
+                <p id="upcoming-events-title">Upcoming Events</p>
+
+                <div id="upcoming-search-container">
+                    <div id="upcoming-filter">
+                        <img src="../images/1-index/upcoming-filter.png" alt="filter icon" id="upcoming-filter-icon">
+                        
+                    </div>
+
+                    <!--------------------FILTER POPUP-------------------->
+                    <div id="upcoming-filter-popup">
+                        <div class="popup-content">
+                            <span class="close-btn">&times;</span>
+
+                            <p class="popup-text">Filter Options</p>
+
+                            <form id="upcoming-filter-form">
+                                <label for="event-type" class="filter-option-title">Event Type</label>
+                                <div id="event-type-checkboxes">
+                                    <input type="checkbox" id="concert" name="event-type" value="Concert">
+                                    <label for="Concert">Concert</label><br>
+                                    <input type="checkbox" id="choral" name="event-type" value="Choral">
+                                    <label for="Choral">Choral</label><br>
+                                    <input type="checkbox" id="game" name="event-type" value="Game">
+                                    <label for="Game">Game</label><br>
+                                </div>
+
+                                <label for="location" class="filter-option-title">Location</label>
+                                <input type="text" id="location" name="location">
+
+                                <label for="date-range" class="filter-option-title">Date Range</label>
+                                <input type="date" id="start-date" name="start-date">
+                                <input type="date" id="end-date" name="end-date">
+
+                                <button type="submit" id="apply-filters-btn">Apply Filters</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="upcoming-search-bar">
+                        <input type="text" id="upcoming-search-input" placeholder="Search">
+                        <img src="../images/1-index/upcoming-search.png" alt="search icon" id="upcoming-search-icon">
+                    </div>
+                </div>
+
+            </div>
+
+            <!--------------------UPCOMING EVENTS SLIDER-------------------->
+            <div id="upcoming-events-slider">
+                {{#each newEventsData}}
+                <div class="upcoming-slide" data-slide-number="{{this.num_index}}" data-date="{{this.date}}" data-location="{{this.venue}}" data-type="{{this.event_type}}">
+                    <img src={{this.poster}} class="upcoming-poster">
+
+                    <div class="event-preview">
+                        <div class="preview-text">
+                            <p class="preview-date">{{this.date}}</p>
+                            <p class="preview-title">{{this.title}}</p>
+                            <p class="preview-subtitle">{{this.subtitle}}</p>
+                        </div>
+                    </div>
+
+                </div>
+                {{/each}}
+
+            </div>
+
+            <!--------------------UPCOMING EVENTS POPUPS-------------------->
+            {{#each newEventsData}}
+            <div id="upcoming-event-popup-{{this.num_index}}" class="event-popup">
+                <div class="event-popup-content">
+                    <div class="popup-content-details">
+                        <img src={{this.poster}} class="upcoming-popup-poster" alt="popup poster">
+
+                        <div class="upcoming-event-details">
+                            <p class="event-title">{{this.title}}</p>
+                            <p class="event-description">{{this.description}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
+        <!--------------------BOOKING SECTION-------------------->
+        <div id="booking">
+            <div id="red-rectangle"></div>
+
+            <img src="../images/1-index/booking-taylor.png" alt="Booking Taylor">
+
+            <div id="showstopper-text">
+                <p>LET'S CREATE THE NEXT</p>
+                <p>SHOWSTOPPER.</p>
+            </div>
+
+            <div id="booking-subtext">
+                <p>Book an appointment with us!</p>
+            </div>
+
+        </div>
+
+        <!--------------------FOOTER-------------------->
+        <div id="footer">
+            <p id="contact-us">CONTACT US</p>
+
+            <div id="contact-details">
+                <p>example@gmail.com</p>
+                <p>+63 9XX XXXX</p>
+            </div>
+
+            <div id="socials">
+                <a href="https://www.facebook.com/sxmanila/" target="_blank"><img src="../images/1-index/footer-fb.png" id="fb-icon" class="socials-icon"></a>
+                <a href="https://www.instagram.com/sxmanila/" target="_blank"><img src="../images/1-index/footer-ig.png" id="ig-icon" class="socials-icon"></a>
+                <a href="https://x.com/sxmanila" target="_blank"><img src="../images/1-index/footer-x.png" id="x-icon" class="socials-icon"></a>
+            </div>
+        </div>
+
+        <script src="../js/0-universal.js"></script>
+        <script src="../js/1-index.js"></script>
+        <script src="../js/4-admin-homepage.js"></script>
+
+    </body>
+
+</html>
